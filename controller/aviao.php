@@ -63,4 +63,12 @@ if ($id == 0) {
 } else {
 
     $sql = "UPDATE avioes
-            SET prefixo = '$prefixo', nome_avioes = '$nome', descricao_avioes = '$descricao',
+            SET prefixo = '$prefixo', nome_avioes = '$nome', descricao_avioes = '$descricao',                 capacidade = $capacidade, status_avioes = '$status', id_categoria = $id_categoria
+            WHERE id_avioes = $id";
+    mysqli_query($conexao, $sql);
+    $_SESSION['mensagem'] = "Avião atualizado.";
+
+}
+
+header("Location: ../view/admin/avioes.php");
+exit;
