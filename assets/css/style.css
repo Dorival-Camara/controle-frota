@@ -1,6 +1,67 @@
-/* ========== GERAL ========== */
+/* ========== FONTES ========== */
 
-* {
+@font-face {
+    font-family: "Sora";
+    src: url("../fonts/sora.woff2") format("woff2");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("../fonts/dm_sans.woff2") format("woff2");
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains_mono.woff2") format("woff2");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ========== VARIÁVEIS ========== */
+
+:root {
+    --cor_noite: #10243A;
+    --cor_ceu: #2A64A8;
+    --cor_ceu_claro: #DCEAF8;
+    --cor_fundo: #F3F7FB;
+    --cor_branco: #FFFFFF;
+    --cor_borda: #D5E0EC;
+    --cor_por_do_sol: #C2410C;
+    --cor_por_do_sol_escuro: #A3360A;
+    --cor_sol: #F2B544;
+    --cor_texto: #526275;
+    --cor_sucesso: #1F7A55;
+    --cor_sucesso_fundo: #E3F4EC;
+    --cor_erro: #A12626;
+    --cor_erro_fundo: #FDE2E2;
+
+    --fonte_titulo: "Sora", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --fonte_texto: "DM Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fonte_codigo: "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, "Courier New", monospace;
+
+    --curva_saida: cubic-bezier(0.23, 1, 0.32, 1);
+    --curva_movimento: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --raio: 14px;
+    --raio_pequeno: 8px;
+    --raio_botao: 999px;
+
+    --sombra_suave: 0 1px 2px rgba(16, 36, 58, 0.06), 0 4px 12px rgba(16, 36, 58, 0.06);
+    --sombra_alta: 0 2px 4px rgba(16, 36, 58, 0.06), 0 14px 32px rgba(16, 36, 58, 0.14);
+}
+
+/* ========== RESET ========== */
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -8,13 +69,103 @@
 
 html {
     height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #eef2f7;
+    min-height: 100%;
     height: 100%;
-    overflow: hidden;
+    font-family: var(--fonte_texto);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--cor_noite);
+    background-color: var(--cor_fundo);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2 {
+    font-family: var(--fonte_titulo);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+svg {
+    flex-shrink: 0;
+}
+
+input,
+button,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+a {
+    color: var(--cor_ceu);
+    text-underline-offset: 3px;
+}
+
+::placeholder {
+    color: var(--cor_texto);
+    opacity: 1;
+}
+
+::selection {
+    background-color: var(--cor_ceu_claro);
+    color: var(--cor_noite);
+}
+
+:focus-visible {
+    outline: 2px solid var(--cor_ceu);
+    outline-offset: 2px;
+}
+
+/* ========== ANIMAÇÕES BASE ========== */
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+}
+
+/* ========== MOVIMENTO REDUZIDO ========== */
+
+@media (prefers-reduced-motion: reduce) {
+    @keyframes surgir {
+        from {
+            opacity: 0;
+        }
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
 }
 
 /* ========== TELA DE ENTRAR ========== */
