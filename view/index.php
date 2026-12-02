@@ -20,6 +20,11 @@ if (isset($_SESSION['erro_login'])) {
 </head>
 <body class="pagina_entrar">
 
+    <div class="ceu_entrar" aria-hidden="true">
+        <div class="foto_entrar"></div>
+        <div class="reflexo_entrar"></div>
+    </div>
+
     <div class="logo_entrar">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="10"/>
@@ -65,3 +70,8 @@ if (isset($_SESSION['erro_login'])) {
             </form>
 
         </div>
+
+    </div>
+
+</body>
+</html>
