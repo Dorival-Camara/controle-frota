@@ -33,6 +33,7 @@
     --cor_fundo: #F3F7FB;
     --cor_branco: #FFFFFF;
     --cor_borda: #D5E0EC;
+    --cor_borda_campo: #8494A8;
     --cor_por_do_sol: #C2410C;
     --cor_por_do_sol_escuro: #A3360A;
     --cor_sol: #F2B544;
@@ -170,11 +171,51 @@ a {
 
 /* ========== TELA DE ENTRAR ========== */
 
-.pagina_entrar {
-    background-image: url('../img/entrar.png');
+.ceu_entrar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 50%;
+    overflow: hidden;
+    z-index: 0;
+    background-color: #9DB8D3;
+}
+
+.ceu_entrar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(27, 63, 107, 0.75) 0%, rgba(27, 63, 107, 0.72) 8%, rgba(27, 63, 107, 0) 22%),
+        linear-gradient(0deg, rgba(27, 63, 107, 0.82) 0%, rgba(27, 63, 107, 0.74) 14%, rgba(27, 63, 107, 0.58) 28%, rgba(27, 63, 107, 0) 46%);
+    pointer-events: none;
+}
+
+.foto_entrar {
+    position: absolute;
+    inset: 0;
+    background-image: url("../img/entrar.png");
     background-repeat: no-repeat;
-    background-position: left top;
-    background-size: 50% 100%;
+    background-position: center;
+    background-size: cover;
+    transform: scale(1.06);
+    transform-origin: 60% 70%;
+    animation: deriva_foto 17.5s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.reflexo_entrar {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    width: 70%;
+    background: linear-gradient(100deg, rgba(255, 240, 215, 0) 20%, rgba(255, 240, 215, 0.16) 45%, rgba(255, 246, 230, 0.22) 50%, rgba(255, 240, 215, 0.16) 55%, rgba(255, 240, 215, 0) 80%);
+    transform: translateX(-110%);
+    animation: passar_reflexo 26s ease-in-out infinite;
+    will-change: transform;
+    pointer-events: none;
 }
 
 .logo_entrar {
@@ -184,10 +225,14 @@ a {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #1e293b;
+    color: var(--cor_branco);
+    font-family: var(--fonte_titulo);
     font-weight: 600;
     font-size: 16px;
+    letter-spacing: 0.01em;
     z-index: 10;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .titulo_entrar {
@@ -196,8 +241,11 @@ a {
     bottom: 110px;
     width: calc(50% - 64px);
     max-width: 520px;
-    font-size: 36px;
-    color: #ffffff;
+    font-size: clamp(28px, 2.6vw, 40px);
+    font-weight: 600;
+    color: var(--cor_branco);
+    z-index: 2;
+    animation: surgir 480ms var(--curva_saida) 120ms backwards;
 }
 
 .subtitulo_entrar {
@@ -207,20 +255,45 @@ a {
     width: calc(50% - 64px);
     max-width: 520px;
     font-size: 16px;
-    font-weight: normal;
-    color: #ffffff;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--cor_branco);
+    z-index: 2;
+    animation: surgir 480ms var(--curva_saida) 180ms backwards;
+}
+
+@keyframes deriva_foto {
+    from {
+        transform: scale(1.06) translate(0, 0);
+    }
+
+    to {
+        transform: scale(1.12) translate(-1.5%, -1%);
+    }
+}
+
+@keyframes passar_reflexo {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    55%,
+    100% {
+        transform: translateX(160%);
+    }
 }
 
 /* ========== LOGIN ========== */
 
 .fundo_login {
+    position: relative;
     margin-left: 50%;
     width: 50%;
-    height: 100%;
+    min-height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 32px;
 }
 
 .caixa_login {
@@ -229,24 +302,25 @@ a {
 }
 
 .titulo_login {
-    font-size: 36px;
-    color: #10243A;
+    font-size: clamp(28px, 2.6vw, 36px);
+    font-weight: 600;
+    color: var(--cor_noite);
     margin-bottom: 8px;
 }
 
 .subtitulo_login {
-    font-size: 14px;
-    font-weight: normal;
-    color: #526275;
-    margin-bottom: 25px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--cor_texto);
+    margin-bottom: 28px;
 }
 
 .titulo_criar {
     display: inline-block;
     margin-top: 20px;
     font-size: 14px;
-    font-weight: normal;
-    color: #526275;
+    font-weight: 400;
+    color: var(--cor_texto);
 }
 
 .criar_conta {
@@ -256,61 +330,188 @@ a {
 }
 
 .criar_conta a {
-    color: #10243A;
+    color: var(--cor_ceu);
     font-weight: 600;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 160ms ease;
+}
+
+.criar_conta a:hover {
+    text-decoration-color: currentColor;
 }
 
 .aviso_erro {
-    background-color: #fde2e2;
-    color: #a12626;
-    padding: 10px;
-    border-radius: 6px;
-    margin-bottom: 15px;
+    background-color: var(--cor_erro_fundo);
+    color: var(--cor_erro);
+    padding: 10px 14px;
+    border-left: 3px solid var(--cor_erro);
+    border-radius: var(--raio_pequeno);
+    margin-bottom: 16px;
     font-size: 14px;
+}
+
+.titulo_login,
+.subtitulo_login,
+.caixa_login .aviso_erro,
+.caixa_login .grupo_campo,
+.botao_entrar,
+.titulo_criar,
+.criar_conta {
+    animation: surgir 280ms var(--curva_saida) backwards;
+}
+
+.subtitulo_login {
+    animation-delay: 50ms;
+}
+
+.caixa_login .aviso_erro {
+    animation-delay: 100ms;
+}
+
+.caixa_login .grupo_campo:nth-child(1) {
+    animation-delay: 150ms;
+}
+
+.caixa_login .grupo_campo:nth-child(2) {
+    animation-delay: 200ms;
+}
+
+.botao_entrar {
+    animation-delay: 250ms;
+}
+
+.titulo_criar,
+.criar_conta {
+    animation-delay: 300ms;
 }
 
 /* ========== FORMULÁRIOS ========== */
 
 .grupo_campo {
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
 .grupo_campo label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     font-size: 14px;
-    color: #333333;
+    font-weight: 500;
+    color: var(--cor_noite);
 }
 
 .campo {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ccccccc9;
-    border-radius: 6px;
+    min-height: 46px;
+    padding: 11px 14px;
+    background-color: var(--cor_branco);
+    color: var(--cor_noite);
+    border: 1px solid var(--cor_borda_campo);
+    border-radius: var(--raio_pequeno);
     font-size: 16px;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.campo:hover {
+    border-color: var(--cor_ceu);
 }
 
 .campo:focus {
     outline: none;
-    border-color: #1e3a5f;
+    border-color: var(--cor_ceu);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor_ceu) 18%, transparent);
+}
+
+select.campo {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 42px;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23526275' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px 8px;
 }
 
 /* ========== BOTÕES ========== */
 
 .botao_entrar {
     width: 100%;
-    margin-top: 5px;
+    min-height: 50px;
+    margin-top: 8px;
     padding: 14px;
-    background-color: #C2410C;
-    color: #ffffff;
+    background-color: var(--cor_por_do_sol);
+    color: var(--cor_branco);
     border: none;
-    border-radius: 24px;
+    border-radius: var(--raio_botao);
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--cor_por_do_sol) 28%, transparent);
+    transition: background-color 200ms ease, transform 140ms var(--curva_saida);
 }
 
-.botao_entrar:hover {
-    background-color: #c2400cae;
+.botao_entrar:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .botao_entrar:hover {
+        background-color: var(--cor_por_do_sol_escuro);
+    }
+}
+
+/* ========== TELA DE ENTRAR NO CELULAR ========== */
+
+@media (max-width: 800px) {
+    .ceu_entrar {
+        position: relative;
+        width: 100%;
+        height: 44svh;
+        min-height: 300px;
+    }
+
+    .ceu_entrar::after {
+        background: linear-gradient(180deg, rgba(27, 63, 107, 0.75) 0%, rgba(27, 63, 107, 0.7) 14%, rgba(27, 63, 107, 0.58) 38%, rgba(27, 63, 107, 0) 62%);
+    }
+
+    .logo_entrar {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+    }
+
+    .titulo_entrar {
+        position: absolute;
+        top: 64px;
+        left: 20px;
+        right: 20px;
+        bottom: auto;
+        width: auto;
+        font-size: 26px;
+    }
+
+    .subtitulo_entrar {
+        display: none;
+    }
+
+    .fundo_login {
+        margin-left: 0;
+        width: 100%;
+        min-height: 0;
+        padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
+    }
+}
+
+/* ========== TELA DE ENTRAR SEM MOVIMENTO ========== */
+
+@media (prefers-reduced-motion: reduce) {
+    .foto_entrar {
+        animation: none;
+        transform: none;
+    }
+
+    .reflexo_entrar {
+        display: none;
+    }
 }
 
 /* ========== SISTEMA ========== */
@@ -371,31 +572,6 @@ a {
     padding: 16px;
     color: #526275;
     font-size: 12px;
-}
-
-/* ========== CELULAR ========== */
-
-@media (max-width: 800px) {
-
-    body {
-        overflow: auto;
-    }
-
-    .pagina_entrar {
-        background-image: none;
-    }
-
-    .titulo_entrar,
-    .subtitulo_entrar {
-        display: none;
-    }
-
-    .fundo_login {
-        margin-left: 0;
-        width: 100%;
-        height: auto;
-        padding-top: 90px;
-    }
 }
 
 /* ========== LISTAS ========== */
