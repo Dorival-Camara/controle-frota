@@ -123,6 +123,20 @@ function iniciar_relogio() {
     setInterval(atualizar, 1000);
 }
 
+function montar_faixa_avisos() {
+    const trilho = document.querySelector(".trilho_avisos");
+
+    if (!trilho) {
+        return;
+    }
+
+    const grupo = trilho.querySelector(".grupo_avisos");
+    const copia = grupo.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    trilho.appendChild(copia);
+}
+
 montar_letreiros();
 contar_numeros();
 iniciar_relogio();
+montar_faixa_avisos();
