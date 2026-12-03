@@ -733,7 +733,8 @@ a {
 }
 
 .pilula[data-situacao="Programado"],
-.pilula[data-situacao="Agendada"] {
+.pilula[data-situacao="Agendada"],
+.pilula[data-situacao="Reservada"] {
     --cor_pilula: var(--cor_ceu);
     --cor_pilula_fundo: var(--cor_ceu_claro);
 }
