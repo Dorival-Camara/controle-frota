@@ -154,7 +154,7 @@ a {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(to bottom, rgba(16, 36, 58, 0.6) 0%, rgba(16, 36, 58, 0) 25%, rgba(16, 36, 58, 0) 50%, rgba(16, 36, 58, 0.85) 100%), url("../img/entrar.png");
+    background-image: linear-gradient(to bottom, rgba(16, 36, 58, 0.6) 0%, rgba(16, 36, 58, 0) 25%, rgba(16, 36, 58, 0) 50%, rgba(16, 36, 58, 0.85) 100%), url("../img/entrar.webp");
     background-size: cover;
     background-position: center;
     animation: zoom_foto 18000ms ease-in-out infinite alternate;
