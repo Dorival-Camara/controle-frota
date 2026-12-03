@@ -18,6 +18,7 @@ $sql = "SELECT voo.*, origem.codigo_iata AS codigo_origem, origem.cidade AS cida
         INNER JOIN aeroporto AS destino ON voo.id_destino = destino.id_aeroporto
         INNER JOIN avioes ON voo.id_avioes = avioes.id_avioes
         WHERE voo.status_voo = 'Programado'
+        AND voo.data_partida >= NOW()
         ORDER BY voo.data_partida";
 $resultado = mysqli_query($conexao, $sql);
 
