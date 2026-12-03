@@ -491,17 +491,15 @@ a {
 
 /* ========== LISTAS ========== */
 
-@keyframes surgir_linha {
-    from {
-        opacity: 0;
-        transform: translateY(4px);
-    }
-}
-
 @keyframes descer {
     from {
         opacity: 0;
-        transform: translateY(-6px);
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -509,7 +507,6 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
     margin-bottom: 24px;
 }
 
@@ -518,137 +515,75 @@ a {
 }
 
 .botao_novo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 22px 11px 18px;
+    padding: 12px 24px;
     background-color: var(--cor_por_do_sol);
     color: var(--cor_branco);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
-    white-space: nowrap;
-    border-radius: var(--raio_botao);
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--cor_por_do_sol) 26%, transparent);
-    transition: background-color 200ms ease, transform 140ms var(--curva_saida);
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(194, 65, 12, 0.26);
+    animation: surgir 500ms ease-out backwards;
+    transition: background-color 200ms, transform 200ms;
 }
 
-.botao_novo::before {
-    content: "+";
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 1;
-    transition: transform 260ms var(--curva_saida);
-}
-
-.botao_novo:active {
-    transform: scale(0.97);
+.botao_novo:hover {
+    background-color: var(--cor_por_do_sol_escuro);
+    transform: translateY(-2px);
 }
 
 .aviso_sucesso {
+    padding: 10px 14px;
+    margin-bottom: 16px;
     background-color: var(--cor_sucesso_fundo);
     color: var(--cor_sucesso);
-    padding: 10px 14px;
     border-left: 3px solid var(--cor_sucesso);
-    border-radius: var(--raio_pequeno);
-    margin-bottom: 16px;
+    border-radius: 8px;
     font-size: 14px;
 }
 
-.conteudo > .aviso_sucesso,
-.conteudo > .aviso_erro {
-    animation: descer 360ms var(--curva_saida) 120ms backwards;
+.aviso_sucesso,
+.aviso_erro {
+    max-width: 560px;
+    animation: descer 400ms ease-out backwards;
+    animation-delay: 100ms;
 }
 
 .tabela {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
+    border-collapse: collapse;
     background-color: var(--cor_branco);
-    border: 1px solid var(--cor_borda);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra_suave);
+    border-radius: 14px;
     overflow: hidden;
-    font-variant-numeric: tabular-nums;
+    box-shadow: 0 4px 12px rgba(16, 36, 58, 0.08);
+    animation: surgir 500ms ease-out backwards;
+    animation-delay: 150ms;
 }
 
 .tabela th {
-    padding: 13px 18px;
+    padding: 14px 18px;
     background-color: var(--cor_fundo);
     border-bottom: 1px solid var(--cor_borda);
     color: var(--cor_texto);
     text-align: left;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    white-space: nowrap;
 }
 
 .tabela td {
     padding: 14px 18px;
     border-bottom: 1px solid var(--cor_borda);
     font-size: 14px;
-    color: var(--cor_noite);
-    transition: background-color 140ms ease;
 }
 
-.tabela tr:last-child td {
-    border-bottom: none;
+.tabela tr {
+    transition: background-color 150ms;
 }
 
-.tabela td[colspan] {
-    padding: 36px 18px;
-    text-align: center;
-    color: var(--cor_texto);
-}
-
-.tabela tr:nth-child(n+2) {
-    animation: surgir_linha 360ms var(--curva_saida) backwards;
-}
-
-.tabela tr:nth-child(2) {
-    animation-delay: 160ms;
-}
-
-.tabela tr:nth-child(3) {
-    animation-delay: 190ms;
-}
-
-.tabela tr:nth-child(4) {
-    animation-delay: 220ms;
-}
-
-.tabela tr:nth-child(5) {
-    animation-delay: 250ms;
-}
-
-.tabela tr:nth-child(6) {
-    animation-delay: 280ms;
-}
-
-.tabela tr:nth-child(7) {
-    animation-delay: 310ms;
-}
-
-.tabela tr:nth-child(8) {
-    animation-delay: 340ms;
-}
-
-.tabela tr:nth-child(9) {
-    animation-delay: 370ms;
-}
-
-.tabela tr:nth-child(10) {
-    animation-delay: 400ms;
-}
-
-.tabela tr:nth-child(n+11) {
-    animation-delay: 430ms;
-}
-
-.acoes {
-    white-space: nowrap;
+.tabela tr:hover {
+    background-color: #EEF4FB;
 }
 
 .acoes a {
@@ -658,53 +593,24 @@ a {
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
-    border-radius: var(--raio_botao);
-    transition: background-color 160ms ease, transform 140ms var(--curva_saida);
-}
-
-.acoes a:active {
-    transform: scale(0.96);
+    border-radius: 999px;
+    transition: background-color 200ms;
 }
 
 .link_editar {
     color: var(--cor_ceu);
 }
 
+.link_editar:hover {
+    background-color: var(--cor_ceu_claro);
+}
+
 .link_excluir {
     color: var(--cor_erro);
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .botao_novo:hover {
-        background-color: var(--cor_por_do_sol_escuro);
-    }
-
-    .botao_novo:hover::before {
-        transform: rotate(90deg);
-    }
-
-    .tabela tr:hover td {
-        background-color: color-mix(in srgb, var(--cor_ceu_claro) 40%, var(--cor_branco));
-    }
-
-    .tabela tr:hover td[colspan] {
-        background-color: transparent;
-    }
-
-    .link_editar:hover {
-        background-color: var(--cor_ceu_claro);
-    }
-
-    .link_excluir:hover {
-        background-color: var(--cor_erro_fundo);
-    }
-}
-
-@media (max-width: 800px) {
-    .tabela {
-        display: block;
-        overflow-x: auto;
-    }
+.link_excluir:hover {
+    background-color: var(--cor_erro_fundo);
 }
 
 /* ========== CADASTRO ========== */
