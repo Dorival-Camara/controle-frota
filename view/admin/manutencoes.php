@@ -59,10 +59,10 @@ include("../../includes/header.php");
     <?php while ($manutencao = mysqli_fetch_assoc($resultado)) { ?>
         <tr>
             <td><?php echo date("d/m/Y H:i", strtotime($manutencao['data_manutencao'])); ?></td>
-            <td><?php echo htmlspecialchars($manutencao['prefixo'] . " - " . $manutencao['nome_avioes']); ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($manutencao['prefixo']); ?></span> <?php echo htmlspecialchars($manutencao['nome_avioes']); ?></td>
             <td><?php echo htmlspecialchars($manutencao['descricao_manutencao']); ?></td>
             <td><?php echo htmlspecialchars($manutencao['tipo']); ?></td>
-            <td><?php echo htmlspecialchars($manutencao['status']); ?></td>
+            <td><span class="pilula" data-situacao="<?php echo htmlspecialchars($manutencao['status']); ?>"><?php echo htmlspecialchars($manutencao['status']); ?></span></td>
             <td class="acoes">
                 <a href="manutencao_form.php?id=<?php echo $manutencao['id_manutencao']; ?>" class="link_editar">Editar</a>
                 <a href="../../controller/manutencao.php?excluir=<?php echo $manutencao['id_manutencao']; ?>" class="link_excluir" onclick="return confirm('Excluir esta manutenção?')">Excluir</a>

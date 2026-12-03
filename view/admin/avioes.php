@@ -58,11 +58,11 @@ include("../../includes/header.php");
 
     <?php while ($aviao = mysqli_fetch_assoc($resultado)) { ?>
         <tr>
-            <td><?php echo htmlspecialchars($aviao['prefixo']); ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($aviao['prefixo']); ?></span></td>
             <td><?php echo htmlspecialchars($aviao['nome_avioes']); ?></td>
             <td><?php echo htmlspecialchars($aviao['nome_categoria']); ?></td>
             <td><?php echo $aviao['capacidade']; ?></td>
-            <td><?php echo htmlspecialchars($aviao['status_avioes']); ?></td>
+            <td><span class="pilula" data-situacao="<?php echo htmlspecialchars($aviao['status_avioes']); ?>"><?php echo htmlspecialchars($aviao['status_avioes']); ?></span></td>
             <td class="acoes">
                 <a href="aviao_form.php?id=<?php echo $aviao['id_avioes']; ?>" class="link_editar">Editar</a>
                 <a href="../../controller/aviao.php?excluir=<?php echo $aviao['id_avioes']; ?>" class="link_excluir" onclick="return confirm('Excluir este avião?')">Excluir</a>

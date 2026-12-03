@@ -55,7 +55,7 @@ include("../../includes/header.php");
 
     <?php while ($aeroporto = mysqli_fetch_assoc($resultado)) { ?>
         <tr>
-            <td><?php echo htmlspecialchars($aeroporto['codigo_iata']); ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($aeroporto['codigo_iata']); ?></span></td>
             <td><?php echo htmlspecialchars($aeroporto['nome_aeroporto']); ?></td>
             <td><?php echo htmlspecialchars($aeroporto['cidade']); ?></td>
             <td><?php echo htmlspecialchars($aeroporto['estado'] ?? ""); ?></td>

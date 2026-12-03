@@ -78,10 +78,10 @@ include("../../includes/header.php");
 
     <?php while ($voo = mysqli_fetch_assoc($proximos)) { ?>
         <tr>
-            <td><?php echo htmlspecialchars($voo['codigo_voo']); ?></td>
-            <td><?php echo $voo['codigo_origem'] . " → " . $voo['codigo_destino']; ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_voo']); ?></span></td>
+            <td><span class="rota"><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_origem']); ?></span><span class="aviao_rota">✈&#xFE0E;</span><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_destino']); ?></span></span></td>
             <td><?php echo date("d/m/Y H:i", strtotime($voo['data_partida'])); ?></td>
-            <td><?php echo htmlspecialchars($voo['prefixo']); ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['prefixo']); ?></span></td>
         </tr>
     <?php } ?>
 </table>

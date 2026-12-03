@@ -60,9 +60,9 @@ include("../../includes/header.php");
         ?>
 
         <tr>
-            <td><?php echo htmlspecialchars($voo['codigo_voo']); ?></td>
-            <td><?php echo htmlspecialchars($voo['codigo_origem'] . " - " . $voo['cidade_origem']); ?></td>
-            <td><?php echo htmlspecialchars($voo['codigo_destino'] . " - " . $voo['cidade_destino']); ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_voo']); ?></span></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_origem']); ?></span> <?php echo htmlspecialchars($voo['cidade_origem']); ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_destino']); ?></span> <?php echo htmlspecialchars($voo['cidade_destino']); ?></td>
             <td><?php echo date("d/m/Y H:i", strtotime($voo['data_partida'])); ?></td>
             <td><?php echo date("d/m/Y H:i", strtotime($voo['data_chegada'])); ?></td>
             <td><?php echo $livres; ?></td>
