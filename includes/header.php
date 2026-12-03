@@ -18,17 +18,19 @@
         <span>Jaci Celeste</span>
     </div>
 
+    <?php $pagina_atual = basename($_SERVER['PHP_SELF']); ?>
+
     <nav class="menu">
         <?php if ($_SESSION['perfil'] == "Administrador") { ?>
-            <a href="dashboard.php">Início</a>
-            <a href="categorias.php">Categorias</a>
-            <a href="aeroportos.php">Aeroportos</a>
-            <a href="avioes.php">Aviões</a>
-            <a href="manutencoes.php">Manutenções</a>
-            <a href="voos.php">Voos</a>
+            <a href="dashboard.php" <?php if ($pagina_atual == "dashboard.php") { echo 'class="link_ativo" aria-current="page"'; } ?>>Início</a>
+            <a href="categorias.php" <?php if (str_starts_with($pagina_atual, "categoria")) { echo 'class="link_ativo" aria-current="page"'; } ?>>Categorias</a>
+            <a href="aeroportos.php" <?php if (str_starts_with($pagina_atual, "aeroporto")) { echo 'class="link_ativo" aria-current="page"'; } ?>>Aeroportos</a>
+            <a href="avioes.php" <?php if (str_starts_with($pagina_atual, "avi")) { echo 'class="link_ativo" aria-current="page"'; } ?>>Aviões</a>
+            <a href="manutencoes.php" <?php if (str_starts_with($pagina_atual, "manutenc")) { echo 'class="link_ativo" aria-current="page"'; } ?>>Manutenções</a>
+            <a href="voos.php" <?php if (str_starts_with($pagina_atual, "voo")) { echo 'class="link_ativo" aria-current="page"'; } ?>>Voos</a>
         <?php } else { ?>
-            <a href="voos.php">Voos</a>
-            <a href="minhas_passagens.php">Minhas passagens</a>
+            <a href="voos.php" <?php if ($pagina_atual == "voos.php" || $pagina_atual == "comprar.php") { echo 'class="link_ativo" aria-current="page"'; } ?>>Voos</a>
+            <a href="minhas_passagens.php" <?php if ($pagina_atual == "minhas_passagens.php") { echo 'class="link_ativo" aria-current="page"'; } ?>>Minhas passagens</a>
         <?php } ?>
     </nav>
 
