@@ -53,19 +53,19 @@ include("../../includes/header.php");
 
     <?php while ($passagem = mysqli_fetch_assoc($resultado)) { ?>
         <tr>
-            <td><?php echo htmlspecialchars($passagem['codigo_voo']); ?></td>
-            <td><?php echo $passagem['codigo_origem'] . " → " . $passagem['codigo_destino']; ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($passagem['codigo_voo']); ?></span></td>
+            <td><span class="rota"><span class="etiqueta"><?php echo htmlspecialchars($passagem['codigo_origem']); ?></span><span class="aviao_rota">✈&#xFE0E;</span><span class="etiqueta"><?php echo htmlspecialchars($passagem['codigo_destino']); ?></span></span></td>
             <td><?php echo date("d/m/Y H:i", strtotime($passagem['data_partida'])); ?></td>
             <td>
                 <?php if ($passagem['assento'] == "") { ?>
                     -
                 <?php } else { ?>
-                    <?php echo htmlspecialchars($passagem['assento']); ?>
+                    <span class="etiqueta"><?php echo htmlspecialchars($passagem['assento']); ?></span>
                 <?php } ?>
             </td>
             <td>R$ <?php echo number_format($passagem['valor_passagem'], 2, ",", "."); ?></td>
             <td><?php echo date("d/m/Y", strtotime($passagem['data_compra'])); ?></td>
-            <td><?php echo htmlspecialchars($passagem['status_compra']); ?></td>
+            <td><span class="pilula" data-situacao="<?php echo htmlspecialchars($passagem['status_compra']); ?>"><?php echo htmlspecialchars($passagem['status_compra']); ?></span></td>
             <td class="acoes">
                 <?php if ($passagem['status_compra'] != "Cancelada" && $passagem['status_voo'] == "Programado") { ?>
                     <a href="../../controller/passagem.php?cancelar=<?php echo $passagem['id_passagem']; ?>" class="link_excluir" onclick="return confirm('Cancelar esta passagem?')">Cancelar</a>

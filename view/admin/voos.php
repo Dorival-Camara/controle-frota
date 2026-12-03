@@ -61,12 +61,12 @@ include("../../includes/header.php");
 
     <?php while ($voo = mysqli_fetch_assoc($resultado)) { ?>
         <tr>
-            <td><?php echo htmlspecialchars($voo['codigo_voo']); ?></td>
-            <td><?php echo $voo['codigo_origem'] . " → " . $voo['codigo_destino']; ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_voo']); ?></span></td>
+            <td><span class="rota"><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_origem']); ?></span><span class="aviao_rota">✈&#xFE0E;</span><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_destino']); ?></span></span></td>
             <td><?php echo date("d/m/Y H:i", strtotime($voo['data_partida'])); ?></td>
             <td><?php echo date("d/m/Y H:i", strtotime($voo['data_chegada'])); ?></td>
-            <td><?php echo htmlspecialchars($voo['prefixo']); ?></td>
-            <td><?php echo htmlspecialchars($voo['status_voo']); ?></td>
+            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['prefixo']); ?></span></td>
+            <td><span class="pilula" data-situacao="<?php echo htmlspecialchars($voo['status_voo']); ?>"><?php echo htmlspecialchars($voo['status_voo']); ?></span></td>
             <td class="acoes">
                 <a href="voo_form.php?id=<?php echo $voo['id_voo']; ?>" class="link_editar">Editar</a>
                 <a href="../../controller/voo.php?excluir=<?php echo $voo['id_voo']; ?>" class="link_excluir" onclick="return confirm('Excluir este voo?')">Excluir</a>

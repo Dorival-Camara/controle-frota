@@ -60,8 +60,8 @@ include("../../includes/header.php");
 <div class="area_compra">
 
 <div class="resumo_voo">
-    <p><strong><?php echo htmlspecialchars($voo['codigo_voo']); ?></strong> · <?php echo htmlspecialchars($voo['nome_avioes']); ?></p>
-    <p><?php echo htmlspecialchars($voo['cidade_origem'] . " (" . $voo['codigo_origem'] . ") → " . $voo['cidade_destino'] . " (" . $voo['codigo_destino'] . ")"); ?></p>
+    <p><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_voo']); ?></span> · <?php echo htmlspecialchars($voo['nome_avioes']); ?></p>
+    <p class="rota"><?php echo htmlspecialchars($voo['cidade_origem']); ?> <span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_origem']); ?></span> <span class="aviao_rota">✈&#xFE0E;</span> <?php echo htmlspecialchars($voo['cidade_destino']); ?> <span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_destino']); ?></span></p>
     <p>Partida: <?php echo date("d/m/Y H:i", strtotime($voo['data_partida'])); ?></p>
     <p class="preco_resumo">R$ <?php echo number_format($voo['preco_voo'], 2, ",", "."); ?></p>
 </div>
