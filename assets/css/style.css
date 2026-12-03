@@ -4,24 +4,18 @@
     font-family: "Sora";
     src: url("../fonts/sora.woff2") format("woff2");
     font-weight: 100 800;
-    font-style: normal;
-    font-display: swap;
 }
 
 @font-face {
     font-family: "DM Sans";
     src: url("../fonts/dm_sans.woff2") format("woff2");
     font-weight: 100 1000;
-    font-style: normal;
-    font-display: swap;
 }
 
 @font-face {
     font-family: "JetBrains Mono";
     src: url("../fonts/jetbrains_mono.woff2") format("woff2");
     font-weight: 100 800;
-    font-style: normal;
-    font-display: swap;
 }
 
 /* ========== VARIÁVEIS ========== */
@@ -44,26 +38,21 @@
     --cor_erro_fundo: #FDE2E2;
     --cor_ocupado: #A9B6C6;
 
-    --fonte_titulo: "Sora", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --fonte_texto: "DM Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --fonte_codigo: "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono", Menlo, "Courier New", monospace;
+    --fonte_titulo: "Sora", Arial, sans-serif;
+    --fonte_texto: "DM Sans", Arial, sans-serif;
+    --fonte_codigo: "JetBrains Mono", Consolas, monospace;
 
-    --curva_saida: cubic-bezier(0.23, 1, 0.32, 1);
-    --curva_movimento: cubic-bezier(0.77, 0, 0.175, 1);
-
+    --curva_saida: ease-out;
     --raio: 14px;
     --raio_pequeno: 8px;
     --raio_botao: 999px;
-
-    --sombra_suave: 0 1px 2px rgba(16, 36, 58, 0.06), 0 4px 12px rgba(16, 36, 58, 0.06);
-    --sombra_alta: 0 2px 4px rgba(16, 36, 58, 0.06), 0 14px 32px rgba(16, 36, 58, 0.14);
+    --sombra_suave: 0 4px 12px rgba(16, 36, 58, 0.08);
+    --sombra_alta: 0 14px 32px rgba(16, 36, 58, 0.14);
 }
 
 /* ========== RESET ========== */
 
-*,
-*::before,
-*::after {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -71,241 +60,188 @@
 
 html {
     height: 100%;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
 }
 
 body {
     min-height: 100%;
-    height: 100%;
     font-family: var(--fonte_texto);
     font-size: 16px;
     line-height: 1.5;
     color: var(--cor_noite);
     background-color: var(--cor_fundo);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    -webkit-tap-highlight-color: transparent;
 }
 
 h1,
 h2 {
     font-family: var(--fonte_titulo);
     line-height: 1.2;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-}
-
-svg {
-    flex-shrink: 0;
 }
 
 input,
 button,
-select,
-textarea {
-    font: inherit;
-    color: inherit;
+select {
+    font-family: inherit;
+    font-size: inherit;
 }
 
 button {
     cursor: pointer;
-    -webkit-user-select: none;
-    user-select: none;
 }
 
 a {
     color: var(--cor_ceu);
-    text-underline-offset: 3px;
 }
 
-::placeholder {
-    color: var(--cor_texto);
-    opacity: 1;
-}
-
-::selection {
-    background-color: var(--cor_ceu_claro);
-    color: var(--cor_noite);
-}
-
-:focus-visible {
-    outline: 2px solid var(--cor_ceu);
-    outline-offset: 2px;
-}
-
-/* ========== ANIMAÇÕES BASE ========== */
+/* ========== ANIMAÇÕES ========== */
 
 @keyframes surgir {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@keyframes aparecer {
+@keyframes zoom_foto {
     from {
-        opacity: 0;
+        transform: scale(1.05);
+    }
+
+    to {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes passar_reflexo {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(170%);
+    }
+
+    100% {
+        transform: translateX(170%);
     }
 }
 
 /* ========== MOVIMENTO REDUZIDO ========== */
 
 @media (prefers-reduced-motion: reduce) {
-    @keyframes surgir {
-        from {
-            opacity: 0;
-        }
-    }
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }
 
 /* ========== TELA DE ENTRAR ========== */
 
+.pagina_entrar {
+    height: 100%;
+}
+
 .ceu_entrar {
     position: fixed;
     top: 0;
     left: 0;
-    bottom: 0;
     width: 50%;
+    height: 100%;
     overflow: hidden;
-    z-index: 0;
-    background-color: #9DB8D3;
-}
-
-.ceu_entrar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(180deg, rgba(27, 63, 107, 0.75) 0%, rgba(27, 63, 107, 0.72) 8%, rgba(27, 63, 107, 0) 22%),
-        linear-gradient(0deg, rgba(27, 63, 107, 0.82) 0%, rgba(27, 63, 107, 0.74) 14%, rgba(27, 63, 107, 0.58) 28%, rgba(27, 63, 107, 0) 46%);
-    pointer-events: none;
+    background-color: var(--cor_noite);
 }
 
 .foto_entrar {
     position: absolute;
-    inset: 0;
-    background-image: url("../img/entrar.png");
-    background-repeat: no-repeat;
-    background-position: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(to bottom, rgba(16, 36, 58, 0.6) 0%, rgba(16, 36, 58, 0) 25%, rgba(16, 36, 58, 0) 50%, rgba(16, 36, 58, 0.85) 100%), url("../img/entrar.png");
     background-size: cover;
-    transform: scale(1.06);
-    transform-origin: 60% 70%;
-    animation: deriva_foto 17.5s ease-in-out infinite alternate;
-    will-change: transform;
+    background-position: center;
+    animation: zoom_foto 18000ms ease-in-out infinite alternate;
 }
 
 .reflexo_entrar {
     position: absolute;
-    top: -20%;
-    bottom: -20%;
+    top: 0;
     left: 0;
-    width: 70%;
-    background: linear-gradient(100deg, rgba(255, 240, 215, 0) 20%, rgba(255, 240, 215, 0.16) 45%, rgba(255, 246, 230, 0.22) 50%, rgba(255, 240, 215, 0.16) 55%, rgba(255, 240, 215, 0) 80%);
-    transform: translateX(-110%);
-    animation: passar_reflexo 26s ease-in-out infinite;
-    will-change: transform;
-    pointer-events: none;
+    width: 60%;
+    height: 100%;
+    background-image: linear-gradient(to right, rgba(255, 240, 215, 0), rgba(255, 240, 215, 0.2), rgba(255, 240, 215, 0));
+    transform: translateX(-100%);
+    animation: passar_reflexo 24000ms ease-in-out infinite;
 }
 
 .logo_entrar {
     position: fixed;
     top: 32px;
     left: 32px;
+    z-index: 2;
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--cor_branco);
     font-family: var(--fonte_titulo);
-    font-weight: 600;
     font-size: 16px;
-    letter-spacing: 0.01em;
-    z-index: 10;
-    -webkit-user-select: none;
-    user-select: none;
+    font-weight: 600;
+    color: var(--cor_branco);
 }
 
 .titulo_entrar {
     position: fixed;
     left: 32px;
     bottom: 110px;
-    width: calc(50% - 64px);
+    z-index: 2;
+    width: 40%;
     max-width: 520px;
-    font-size: clamp(28px, 2.6vw, 40px);
+    font-size: 40px;
     font-weight: 600;
     color: var(--cor_branco);
-    z-index: 2;
-    animation: surgir 480ms var(--curva_saida) 120ms backwards;
+    animation: surgir 600ms ease-out backwards;
+    animation-delay: 100ms;
 }
 
 .subtitulo_entrar {
     position: fixed;
     left: 32px;
     bottom: 40px;
-    width: calc(50% - 64px);
+    z-index: 2;
+    width: 40%;
     max-width: 520px;
     font-size: 16px;
     font-weight: 400;
-    line-height: 1.5;
     color: var(--cor_branco);
-    z-index: 2;
-    animation: surgir 480ms var(--curva_saida) 180ms backwards;
-}
-
-@keyframes deriva_foto {
-    from {
-        transform: scale(1.06) translate(0, 0);
-    }
-
-    to {
-        transform: scale(1.12) translate(-1.5%, -1%);
-    }
-}
-
-@keyframes passar_reflexo {
-    0% {
-        transform: translateX(-110%);
-    }
-
-    55%,
-    100% {
-        transform: translateX(160%);
-    }
+    animation: surgir 600ms ease-out backwards;
+    animation-delay: 200ms;
 }
 
 /* ========== LOGIN ========== */
 
 .fundo_login {
-    position: relative;
-    margin-left: 50%;
-    width: 50%;
-    min-height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 50%;
+    min-height: 100%;
+    margin-left: 50%;
     padding: 32px;
 }
 
 .caixa_login {
     width: 100%;
     max-width: 380px;
+    animation: surgir 500ms ease-out backwards;
+    animation-delay: 150ms;
 }
 
 .titulo_login {
-    font-size: clamp(28px, 2.6vw, 36px);
+    font-size: 32px;
     font-weight: 600;
-    color: var(--cor_noite);
     margin-bottom: 8px;
 }
 
@@ -331,76 +267,22 @@ a {
 }
 
 .criar_conta a {
-    color: var(--cor_ceu);
     font-weight: 600;
-    text-decoration-color: transparent;
-    transition: text-decoration-color 160ms ease;
+    text-decoration: none;
 }
 
 .criar_conta a:hover {
-    text-decoration-color: currentColor;
+    text-decoration: underline;
 }
 
 .aviso_erro {
+    padding: 10px 14px;
+    margin-bottom: 16px;
     background-color: var(--cor_erro_fundo);
     color: var(--cor_erro);
-    padding: 10px 14px;
     border-left: 3px solid var(--cor_erro);
-    border-radius: var(--raio_pequeno);
-    margin-bottom: 16px;
+    border-radius: 8px;
     font-size: 14px;
-}
-
-.titulo_login,
-.subtitulo_login,
-.caixa_login .aviso_erro,
-.caixa_login .grupo_campo,
-.botao_entrar,
-.titulo_criar,
-.criar_conta {
-    animation: surgir 280ms var(--curva_saida) backwards;
-}
-
-.subtitulo_login {
-    animation-delay: 50ms;
-}
-
-.caixa_login .aviso_erro {
-    animation-delay: 100ms;
-}
-
-.caixa_login .grupo_campo:nth-child(1) {
-    animation-delay: 150ms;
-}
-
-.caixa_login .grupo_campo:nth-child(2) {
-    animation-delay: 200ms;
-}
-
-.botao_entrar {
-    animation-delay: 250ms;
-}
-
-.titulo_criar,
-.criar_conta {
-    animation-delay: 300ms;
-}
-
-.caixa_login .grupo_campo:nth-child(3) {
-    animation-delay: 250ms;
-}
-
-.caixa_login .grupo_campo:nth-child(4) {
-    animation-delay: 300ms;
-}
-
-.caixa_login .grupo_campo:nth-child(4) ~ .botao_entrar {
-    animation-delay: 350ms;
-}
-
-.caixa_login .grupo_campo:nth-child(4) ~ .titulo_criar,
-.caixa_login .grupo_campo:nth-child(4) ~ .criar_conta {
-    animation-delay: 400ms;
 }
 
 /* ========== FORMULÁRIOS ========== */
@@ -414,19 +296,18 @@ a {
     margin-bottom: 6px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--cor_noite);
 }
 
 .campo {
     width: 100%;
-    min-height: 46px;
-    padding: 11px 14px;
+    height: 46px;
+    padding: 0 14px;
     background-color: var(--cor_branco);
     color: var(--cor_noite);
     border: 1px solid var(--cor_borda_campo);
-    border-radius: var(--raio_pequeno);
+    border-radius: 8px;
     font-size: 16px;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    transition: border-color 200ms, box-shadow 200ms;
 }
 
 .campo:hover {
@@ -436,45 +317,28 @@ a {
 .campo:focus {
     outline: none;
     border-color: var(--cor_ceu);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor_ceu) 18%, transparent);
-}
-
-select.campo {
-    -webkit-appearance: none;
-    appearance: none;
-    padding-right: 42px;
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%23526275' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
-    background-size: 12px 8px;
+    box-shadow: 0 0 0 4px rgba(42, 100, 168, 0.18);
 }
 
 /* ========== BOTÕES ========== */
 
 .botao_entrar {
     width: 100%;
-    min-height: 50px;
+    height: 50px;
     margin-top: 8px;
-    padding: 14px;
     background-color: var(--cor_por_do_sol);
     color: var(--cor_branco);
     border: none;
-    border-radius: var(--raio_botao);
+    border-radius: 999px;
     font-size: 16px;
     font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--cor_por_do_sol) 28%, transparent);
-    transition: background-color 200ms ease, transform 140ms var(--curva_saida);
+    box-shadow: 0 6px 16px rgba(194, 65, 12, 0.28);
+    transition: background-color 200ms, transform 200ms;
 }
 
-.botao_entrar:active {
-    transform: scale(0.97);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .botao_entrar:hover {
-        background-color: var(--cor_por_do_sol_escuro);
-    }
+.botao_entrar:hover {
+    background-color: var(--cor_por_do_sol_escuro);
+    transform: translateY(-2px);
 }
 
 /* ========== TELA DE ENTRAR NO CELULAR ========== */
@@ -483,12 +347,7 @@ select.campo {
     .ceu_entrar {
         position: relative;
         width: 100%;
-        height: 44svh;
-        min-height: 300px;
-    }
-
-    .ceu_entrar::after {
-        background: linear-gradient(180deg, rgba(27, 63, 107, 0.75) 0%, rgba(27, 63, 107, 0.7) 14%, rgba(27, 63, 107, 0.58) 38%, rgba(27, 63, 107, 0) 62%);
+        height: 320px;
     }
 
     .logo_entrar {
@@ -501,9 +360,8 @@ select.campo {
         position: absolute;
         top: 64px;
         left: 20px;
-        right: 20px;
         bottom: auto;
-        width: auto;
+        width: 90%;
         font-size: 26px;
     }
 
@@ -512,23 +370,10 @@ select.campo {
     }
 
     .fundo_login {
-        margin-left: 0;
         width: 100%;
         min-height: 0;
-        padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
-    }
-}
-
-/* ========== TELA DE ENTRAR SEM MOVIMENTO ========== */
-
-@media (prefers-reduced-motion: reduce) {
-    .foto_entrar {
-        animation: none;
-        transform: none;
-    }
-
-    .reflexo_entrar {
-        display: none;
+        margin-left: 0;
+        padding: 32px 20px;
     }
 }
 
