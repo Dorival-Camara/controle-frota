@@ -59,7 +59,7 @@ include("../../includes/header.php");
     <?php while ($manutencao = mysqli_fetch_assoc($resultado)) { ?>
         <tr>
             <td><?php echo date("d/m/Y H:i", strtotime($manutencao['data_manutencao'])); ?></td>
-            <td><span class="etiqueta"><?php echo htmlspecialchars($manutencao['prefixo']); ?></span> <?php echo htmlspecialchars($manutencao['nome_avioes']); ?></td>
+            <td class="sem_quebra"><span class="etiqueta"><?php echo htmlspecialchars($manutencao['prefixo']); ?></span> <?php echo htmlspecialchars($manutencao['nome_avioes']); ?></td>
             <td><?php echo htmlspecialchars($manutencao['descricao_manutencao']); ?></td>
             <td><?php echo htmlspecialchars($manutencao['tipo']); ?></td>
             <td><span class="pilula" data-situacao="<?php echo htmlspecialchars($manutencao['status']); ?>"><?php echo htmlspecialchars($manutencao['status']); ?></span></td>
