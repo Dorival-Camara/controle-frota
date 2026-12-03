@@ -42,48 +42,63 @@ include("../../includes/header.php");
 <h1 class="titulo_pagina">Painel do administrador</h1>
 
 <div class="cartoes">
-    <div class="cartao">
+    <div class="cartao cartao_avioes">
+        <span class="icone_cartao"></span>
         <span class="numero_cartao"><?php echo $avioes_ativos; ?></span>
         <span class="nome_cartao">Aviões ativos</span>
     </div>
-    <div class="cartao">
+    <div class="cartao cartao_manutencoes">
+        <span class="icone_cartao"></span>
         <span class="numero_cartao"><?php echo $manutencoes_abertas; ?></span>
         <span class="nome_cartao">Manutenções em aberto</span>
     </div>
-    <div class="cartao">
+    <div class="cartao cartao_voos">
+        <span class="icone_cartao"></span>
         <span class="numero_cartao"><?php echo $voos_programados; ?></span>
         <span class="nome_cartao">Voos programados</span>
     </div>
-    <div class="cartao">
+    <div class="cartao cartao_passagens">
+        <span class="icone_cartao"></span>
         <span class="numero_cartao"><?php echo $passagens_vendidas; ?></span>
         <span class="nome_cartao">Passagens vendidas</span>
     </div>
 </div>
 
-<h2 class="subtitulo_painel">Próximos voos</h2>
+<div class="painel_embarque">
 
-<table class="tabela">
-    <tr>
-        <th>Voo</th>
-        <th>Rota</th>
-        <th>Partida</th>
-        <th>Avião</th>
-    </tr>
+    <div class="topo_painel">
+        <h2 class="titulo_painel_embarque">Próximos voos</h2>
+        <span class="relogio_painel"><?php echo date("H:i"); ?></span>
+    </div>
 
-    <?php if (mysqli_num_rows($proximos) == 0) { ?>
+    <table class="quadro_voos">
         <tr>
-            <td colspan="4">Nenhum voo programado.</td>
+            <th>Hora</th>
+            <th>Data</th>
+            <th>Voo</th>
+            <th>Rota</th>
+            <th>Avião</th>
+            <th>Situação</th>
         </tr>
-    <?php } ?>
 
-    <?php while ($voo = mysqli_fetch_assoc($proximos)) { ?>
-        <tr>
-            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_voo']); ?></span></td>
-            <td><span class="rota"><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_origem']); ?></span><span class="aviao_rota">✈&#xFE0E;</span><span class="etiqueta"><?php echo htmlspecialchars($voo['codigo_destino']); ?></span></span></td>
-            <td><?php echo date("d/m/Y H:i", strtotime($voo['data_partida'])); ?></td>
-            <td><span class="etiqueta"><?php echo htmlspecialchars($voo['prefixo']); ?></span></td>
-        </tr>
-    <?php } ?>
-</table>
+        <?php if (mysqli_num_rows($proximos) == 0) { ?>
+            <tr>
+                <td colspan="6" class="painel_vazio">Nenhum voo programado.</td>
+            </tr>
+        <?php } ?>
+
+        <?php while ($voo = mysqli_fetch_assoc($proximos)) { ?>
+            <tr>
+                <td><span class="letreiro"><?php echo date("H:i", strtotime($voo['data_partida'])); ?></span></td>
+                <td><span class="letreiro"><?php echo date("d/m", strtotime($voo['data_partida'])); ?></span></td>
+                <td><span class="letreiro"><?php echo htmlspecialchars($voo['codigo_voo']); ?></span></td>
+                <td><span class="letreiro"><?php echo htmlspecialchars($voo['codigo_origem']); ?></span> <span class="aviao_painel">✈&#xFE0E;</span> <span class="letreiro"><?php echo htmlspecialchars($voo['codigo_destino']); ?></span></td>
+                <td><span class="letreiro"><?php echo htmlspecialchars($voo['prefixo']); ?></span></td>
+                <td><span class="letreiro letreiro_situacao">PROGRAMADO</span></td>
+            </tr>
+        <?php } ?>
+    </table>
+
+</div>
 
 <?php include("../../includes/footer.php"); ?>
