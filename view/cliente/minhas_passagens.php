@@ -68,7 +68,7 @@ include("../../includes/header.php");
             <td><span class="pilula" data-situacao="<?php echo htmlspecialchars($passagem['status_compra']); ?>"><?php echo htmlspecialchars($passagem['status_compra']); ?></span></td>
             <td class="acoes">
                 <?php if ($passagem['status_compra'] != "Cancelada" && $passagem['status_voo'] == "Programado") { ?>
-                    <a href="../../controller/passagem.php?cancelar=<?php echo $passagem['id_passagem']; ?>" class="link_excluir" onclick="return confirm('Cancelar esta passagem?')">Cancelar</a>
+                    <a href="../../controller/passagem.php?cancelar=<?php echo $passagem['id_passagem']; ?>" class="link_excluir link_cancelar" onclick="return confirm('Cancelar esta passagem?')">Cancelar</a>
                 <?php } ?>
             </td>
         </tr>
