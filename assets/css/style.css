@@ -380,9 +380,6 @@ a {
 /* ========== SISTEMA ========== */
 
 .pagina_sistema {
-    overflow: auto;
-    height: auto;
-    min-height: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -398,24 +395,8 @@ a {
 .titulo_pagina {
     font-size: 28px;
     font-weight: 600;
-    color: var(--cor_noite);
     margin-bottom: 24px;
-}
-
-.conteudo > * {
-    animation: surgir 420ms var(--curva_saida) backwards;
-}
-
-.conteudo > :nth-child(2) {
-    animation-delay: 60ms;
-}
-
-.conteudo > :nth-child(3) {
-    animation-delay: 120ms;
-}
-
-.conteudo > :nth-child(n+4) {
-    animation-delay: 180ms;
+    animation: surgir 500ms ease-out backwards;
 }
 
 /* ========== TOPO ========== */
@@ -423,7 +404,7 @@ a {
 .topo {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 10;
     display: flex;
     align-items: center;
     gap: 40px;
@@ -431,7 +412,7 @@ a {
     padding: 0 32px;
     background-color: var(--cor_noite);
     color: var(--cor_branco);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(16, 36, 58, 0.18);
+    box-shadow: 0 4px 16px rgba(16, 36, 58, 0.2);
 }
 
 .logo_sistema {
@@ -441,9 +422,6 @@ a {
     font-family: var(--fonte_titulo);
     font-size: 16px;
     font-weight: 600;
-    letter-spacing: 0.01em;
-    -webkit-user-select: none;
-    user-select: none;
 }
 
 .logo_sistema svg {
@@ -452,45 +430,31 @@ a {
 
 .menu {
     display: flex;
-    align-items: stretch;
-    gap: 4px;
-    height: 100%;
     flex: 1;
+    height: 100%;
 }
 
 .menu a {
-    position: relative;
     display: flex;
     align-items: center;
     padding: 0 14px;
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(255, 255, 255, 0.7);
     font-size: 15px;
     font-weight: 500;
     text-decoration: none;
-    transition: color 180ms ease;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    transition: color 200ms, border-color 200ms;
 }
 
-.menu a::after {
-    content: "";
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 0;
-    height: 3px;
-    border-radius: 3px 3px 0 0;
-    background-color: rgba(255, 255, 255, 0.4);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 260ms var(--curva_saida);
+.menu a:hover {
+    color: var(--cor_branco);
+    border-bottom-color: rgba(255, 255, 255, 0.4);
 }
 
 .menu a.link_ativo {
     color: var(--cor_branco);
-}
-
-.menu a.link_ativo::after {
-    background-color: var(--cor_por_do_sol);
-    transform: scaleX(1);
+    border-bottom-color: var(--cor_por_do_sol);
 }
 
 .usuario_topo {
@@ -498,8 +462,7 @@ a {
     align-items: center;
     gap: 16px;
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.68);
-    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 .usuario_topo a {
@@ -507,78 +470,13 @@ a {
     color: var(--cor_branco);
     font-weight: 500;
     text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: var(--raio_botao);
-    transition: background-color 180ms ease, border-color 180ms ease, transform 140ms var(--curva_saida);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    transition: background-color 200ms;
 }
 
-.usuario_topo a:active {
-    transform: scale(0.96);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .menu a:hover {
-        color: var(--cor_branco);
-    }
-
-    .menu a:hover::after {
-        transform: scaleX(1);
-    }
-
-    .usuario_topo a:hover {
-        background-color: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.4);
-    }
-}
-
-/* ========== TOPO EM TELAS MENORES ========== */
-
-@media (max-width: 1100px) {
-    .topo {
-        gap: 24px;
-    }
-
-    .menu a {
-        padding: 0 10px;
-    }
-
-    .menu a::after {
-        left: 10px;
-        right: 10px;
-    }
-
-    .usuario_topo span {
-        display: none;
-    }
-}
-
-@media (max-width: 800px) {
-    .topo {
-        flex-wrap: wrap;
-        height: auto;
-        row-gap: 0;
-        padding: 12px 20px 0;
-    }
-
-    .usuario_topo {
-        margin-left: auto;
-    }
-
-    .menu {
-        order: 3;
-        flex-basis: 100%;
-        height: 48px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .menu a {
-        white-space: nowrap;
-    }
-
-    .conteudo {
-        padding: 28px 20px 40px;
-    }
+.usuario_topo a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* ========== RODAPÉ ========== */
