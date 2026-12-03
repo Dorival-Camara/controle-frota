@@ -1440,3 +1440,413 @@ a {
 .quadrado_escolhido {
     background-color: var(--cor_por_do_sol);
 }
+
+/* ========== CARTÃO DE EMBARQUE ========== */
+
+@keyframes imprimir_cartao {
+    from {
+        opacity: 0;
+        transform: perspective(1400px) translateY(36px) rotateX(14deg) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: perspective(1400px) translateY(0) rotateX(0) scale(1);
+    }
+}
+
+@keyframes voar_trajeto {
+    from {
+        left: 0%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    to {
+        left: 50%;
+        opacity: 1;
+    }
+}
+
+.acoes .link_cartao::before {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z'/><path d='M13 5v2M13 11v2M13 17v2'/></svg>");
+}
+
+.link_cartao {
+    color: var(--cor_por_do_sol);
+}
+
+.link_cartao:hover {
+    color: var(--cor_branco);
+    background-color: var(--cor_por_do_sol);
+    border-color: var(--cor_por_do_sol);
+}
+
+.saudacao_embarque {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    animation: surgir 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.cartao_embarque {
+    position: relative;
+    display: flex;
+    max-width: 1000px;
+    min-height: 340px;
+    background-color: var(--cor_branco);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(16, 36, 58, 0.16), 0 2px 6px rgba(16, 36, 58, 0.06);
+    animation: imprimir_cartao 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: 150ms;
+}
+
+.cartao_embarque::before,
+.cartao_embarque::after {
+    content: "";
+    position: absolute;
+    right: 220px;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--cor_fundo);
+    transform: translateX(50%);
+}
+
+.cartao_embarque::before {
+    top: -15px;
+}
+
+.cartao_embarque::after {
+    bottom: -15px;
+}
+
+.janela_cartao {
+    width: 220px;
+    flex-shrink: 0;
+    border-radius: 20px 0 0 20px;
+    background:
+        url("../img/janela_aviao.webp") center / cover no-repeat,
+        linear-gradient(to bottom, #6FA6DE 0%, #BFD8F2 55%, #F4D3AC 100%);
+}
+
+.corpo_cartao {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 34px 24px;
+}
+
+.topo_cartao {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo_cartao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--fonte_titulo);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.logo_cartao svg {
+    color: var(--cor_por_do_sol);
+}
+
+.tipo_cartao {
+    padding-left: 14px;
+    border-left: 1px solid var(--cor_borda);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cor_texto);
+}
+
+.topo_cartao .pilula {
+    margin-left: auto;
+}
+
+.rota_cartao {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 28px 0 26px;
+}
+
+.cidade_cartao {
+    display: flex;
+    flex-direction: column;
+}
+
+.cidade_chegada {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.sigla_cartao {
+    font-family: var(--fonte_titulo);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.nome_cidade_cartao {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--cor_texto);
+}
+
+.trajeto_cartao {
+    position: relative;
+    flex: 1;
+    height: 2px;
+    background-image: repeating-linear-gradient(to right, var(--cor_borda_campo) 0 6px, transparent 6px 12px);
+}
+
+.trajeto_cartao::before,
+.trajeto_cartao::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--cor_borda_campo);
+    border-radius: 50%;
+    background-color: var(--cor_branco);
+    transform: translateY(-50%);
+}
+
+.trajeto_cartao::before {
+    left: -4px;
+}
+
+.trajeto_cartao::after {
+    right: -4px;
+}
+
+.aviao_trajeto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0 8px;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--cor_por_do_sol);
+    background-color: var(--cor_branco);
+    transform: translate(-50%, -50%);
+    animation: voar_trajeto 1600ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    animation-delay: 700ms;
+}
+
+.dados_cartao {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--cor_borda);
+}
+
+.dado_cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dado_largo {
+    grid-column: span 2;
+}
+
+.rotulo_cartao {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cor_texto);
+}
+
+.valor_cartao {
+    font-family: var(--fonte_codigo);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cor_noite);
+}
+
+.valor_destaque {
+    color: var(--cor_por_do_sol);
+}
+
+.aviso_cartao {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 12px;
+    color: var(--cor_texto);
+}
+
+.canhoto_cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 220px;
+    flex-shrink: 0;
+    padding: 28px 26px 22px;
+    border-left: 2px dashed var(--cor_borda);
+    border-radius: 0 20px 20px 0;
+    background-color: #FAFCFE;
+}
+
+.valor_canhoto {
+    margin-bottom: 10px;
+    font-family: var(--fonte_codigo);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cor_noite);
+}
+
+.valor_assento {
+    font-family: var(--fonte_titulo);
+    font-size: 36px;
+    line-height: 1.1;
+    color: var(--cor_por_do_sol);
+}
+
+.codigo_barras {
+    display: flex;
+    height: 52px;
+    margin-top: auto;
+    background-image: repeating-linear-gradient(to right, var(--cor_noite) 0 2px, transparent 2px 4px, var(--cor_noite) 4px 5px, transparent 5px 8px);
+}
+
+.codigo_barras .barra {
+    background-color: var(--cor_noite);
+}
+
+.codigo_barras:has(.barra) {
+    background-image: none;
+}
+
+.localizador {
+    margin-top: 6px;
+    font-family: var(--fonte_codigo);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-align: center;
+    color: var(--cor_texto);
+}
+
+.carimbo_cancelado {
+    display: none;
+}
+
+.cartao_cancelado .janela_cartao,
+.cartao_cancelado .corpo_cartao,
+.cartao_cancelado .canhoto_cartao {
+    filter: grayscale(1);
+    opacity: 0.55;
+}
+
+.cartao_cancelado .carimbo_cancelado {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: block;
+    padding: 6px 22px;
+    font-family: var(--fonte_titulo);
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cor_erro);
+    border: 4px solid var(--cor_erro);
+    border-radius: 10px;
+    transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+.botoes_cartao {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.botao_imprimir {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 28px 0 22px;
+    background-color: var(--cor_por_do_sol);
+    color: var(--cor_branco);
+    border: none;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(194, 65, 12, 0.26);
+    transition: background-color 200ms, transform 200ms;
+}
+
+.botao_imprimir::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9V2h12v7'/><path d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><path d='M6 14h12v8H6z'/></svg>") center / contain no-repeat;
+}
+
+.botao_imprimir:hover {
+    background-color: var(--cor_por_do_sol_escuro);
+    transform: translateY(-2px);
+}
+
+/* ========== IMPRESSÃO ========== */
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body {
+        background-color: var(--cor_branco);
+    }
+
+    .topo,
+    .rodape,
+    .botoes_cartao,
+    .aviso_sucesso {
+        display: none;
+    }
+
+    .conteudo {
+        max-width: none;
+        padding: 0;
+    }
+
+    .cartao_embarque {
+        box-shadow: none;
+        border: 1px solid var(--cor_borda);
+        break-inside: avoid;
+    }
+
+    .cartao_embarque::before,
+    .cartao_embarque::after {
+        background-color: var(--cor_branco);
+        box-shadow: none;
+    }
+}

@@ -136,7 +136,34 @@ function montar_faixa_avisos() {
     trilho.appendChild(copia);
 }
 
+function montar_codigo_barras() {
+    document.querySelectorAll(".codigo_barras").forEach(function (codigo_barras) {
+        const texto = codigo_barras.dataset.codigo;
+        const larguras = [1, 1, 1, 1];
+
+        for (const caractere of texto) {
+            const numero = caractere.charCodeAt(0);
+            larguras.push(1 + (numero % 3));
+            larguras.push(1 + (Math.floor(numero / 3) % 2));
+            larguras.push(1 + (Math.floor(numero / 6) % 3));
+            larguras.push(1 + (Math.floor(numero / 18) % 2));
+        }
+
+        larguras.push(1, 1, 1, 1);
+
+        codigo_barras.innerHTML = "";
+
+        larguras.forEach(function (largura, posicao) {
+            const parte = document.createElement("span");
+            parte.className = posicao % 2 === 0 ? "barra" : "espaco_barra";
+            parte.style.flexGrow = largura;
+            codigo_barras.appendChild(parte);
+        });
+    });
+}
+
 montar_letreiros();
 contar_numeros();
 iniciar_relogio();
 montar_faixa_avisos();
+montar_codigo_barras();
