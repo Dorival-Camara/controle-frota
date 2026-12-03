@@ -57,6 +57,8 @@ include("../../includes/header.php");
     <div class="aviso_erro"><?php echo $erro; ?></div>
 <?php } ?>
 
+<div class="area_compra">
+
 <div class="resumo_voo">
     <p><strong><?php echo htmlspecialchars($voo['codigo_voo']); ?></strong> · <?php echo htmlspecialchars($voo['nome_avioes']); ?></p>
     <p><?php echo htmlspecialchars($voo['cidade_origem'] . " (" . $voo['codigo_origem'] . ") → " . $voo['cidade_destino'] . " (" . $voo['codigo_destino'] . ")"); ?></p>
@@ -116,5 +118,7 @@ include("../../includes/header.php");
     </div>
 
 </form>
+
+</div>
 
 <?php include("../../includes/footer.php"); ?>
