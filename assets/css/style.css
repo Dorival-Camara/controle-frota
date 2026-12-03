@@ -821,10 +821,6 @@ a {
 
 /* ========== PAINEL ========== */
 
-.conteudo > .cartoes {
-    animation: none;
-}
-
 .cartoes {
     display: flex;
     gap: 20px;
@@ -832,57 +828,45 @@ a {
 }
 
 .cartao {
-    position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 22px 24px 22px 28px;
+    padding: 22px 24px;
     background-color: var(--cor_branco);
     border: 1px solid var(--cor_borda);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra_suave);
-    overflow: hidden;
-    animation: surgir 460ms var(--curva_saida) backwards;
-    transition: transform 240ms var(--curva_saida), box-shadow 240ms var(--curva_saida);
+    border-left: 4px solid var(--cor_por_do_sol);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(16, 36, 58, 0.08);
+    animation: surgir 500ms ease-out backwards;
+    transition: transform 250ms, box-shadow 250ms;
 }
 
-.cartao::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 4px;
-    background-color: var(--cor_por_do_sol);
-    transform-origin: left;
-    transition: transform 240ms var(--curva_saida);
+.cartao:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(16, 36, 58, 0.14);
 }
 
 .cartao:nth-child(1) {
-    animation-delay: 80ms;
+    animation-delay: 100ms;
 }
 
 .cartao:nth-child(2) {
-    animation-delay: 120ms;
+    animation-delay: 200ms;
 }
 
 .cartao:nth-child(3) {
-    animation-delay: 160ms;
+    animation-delay: 300ms;
 }
 
 .cartao:nth-child(4) {
-    animation-delay: 200ms;
+    animation-delay: 400ms;
 }
 
 .numero_cartao {
     font-family: var(--fonte_titulo);
     font-size: 36px;
     font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-    color: var(--cor_noite);
 }
 
 .nome_cartao {
@@ -893,30 +877,9 @@ a {
 .subtitulo_painel {
     font-size: 20px;
     font-weight: 600;
-    color: var(--cor_noite);
     margin-bottom: 16px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .cartao:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--sombra_alta);
-    }
-
-    .cartao:hover::before {
-        transform: scaleX(1.5);
-    }
-}
-
-@media (max-width: 800px) {
-    .cartoes {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .cartao {
-        flex-basis: calc(50% - 6px);
-    }
+    animation: surgir 500ms ease-out backwards;
+    animation-delay: 400ms;
 }
 
 /* ========== CLIENTE ========== */
