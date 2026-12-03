@@ -56,5 +56,5 @@ $sql = "INSERT INTO passagem (data_compra, status_compra, assento, valor_passage
 mysqli_query($conexao, $sql);
 
 $_SESSION['mensagem'] = "Compra confirmada! Seu assento é o $assento.";
-header("Location: ../view/cliente/minhas_passagens.php");
+header("Location: ../view/cliente/cartao_embarque.php?passagem=" . mysqli_insert_id($conexao));
 exit;

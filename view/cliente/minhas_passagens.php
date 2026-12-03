@@ -67,6 +67,9 @@ include("../../includes/header.php");
             <td><?php echo date("d/m/Y", strtotime($passagem['data_compra'])); ?></td>
             <td><span class="pilula" data-situacao="<?php echo htmlspecialchars($passagem['status_compra']); ?>"><?php echo htmlspecialchars($passagem['status_compra']); ?></span></td>
             <td class="acoes">
+                <?php if ($passagem['status_compra'] != "Cancelada") { ?>
+                    <a href="cartao_embarque.php?passagem=<?php echo $passagem['id_passagem']; ?>" class="link_cartao">Cartão</a>
+                <?php } ?>
                 <?php if ($passagem['status_compra'] != "Cancelada" && $passagem['status_voo'] == "Programado") { ?>
                     <a href="../../controller/passagem.php?cancelar=<?php echo $passagem['id_passagem']; ?>" class="link_excluir link_cancelar" onclick="return confirm('Cancelar esta passagem?')">Cancelar</a>
                 <?php } ?>
