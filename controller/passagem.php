@@ -31,7 +31,7 @@ if (!isset($_POST['voo']) || !isset($_POST['assento'])) {
 $id_voo = intval($_POST['voo']);
 $assento = mysqli_real_escape_string($conexao, $_POST['assento']);
 
-$sql = "SELECT preco_voo FROM voo WHERE id_voo = $id_voo AND status_voo = 'Programado'";
+$sql = "SELECT preco_voo FROM voo WHERE id_voo = $id_voo AND status_voo = 'Programado' AND data_partida >= NOW()";
 $resultado = mysqli_query($conexao, $sql);
 
 if (mysqli_num_rows($resultado) == 0) {
