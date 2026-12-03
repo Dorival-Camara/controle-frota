@@ -620,42 +620,14 @@ a {
     padding: 32px;
     background-color: var(--cor_branco);
     border: 1px solid var(--cor_borda);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra_suave);
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(16, 36, 58, 0.08);
+    animation: surgir 500ms ease-out backwards;
+    animation-delay: 150ms;
 }
 
 .formulario .grupo_campo {
     margin-bottom: 20px;
-}
-
-.conteudo > .aviso_erro:has(+ .formulario) {
-    max-width: 560px;
-}
-
-.grupo_campo label {
-    transition: color 160ms ease;
-}
-
-.grupo_campo:focus-within label {
-    color: var(--cor_ceu);
-}
-
-.campo::-webkit-calendar-picker-indicator {
-    opacity: 0.55;
-    cursor: pointer;
-    transition: opacity 160ms ease;
-}
-
-.campo:user-invalid {
-    border-color: var(--cor_erro);
-}
-
-.campo:user-invalid:focus {
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor_erro) 16%, transparent);
-}
-
-.grupo_campo:has(.campo:user-invalid) label {
-    color: var(--cor_erro);
 }
 
 .botoes_formulario {
@@ -668,61 +640,34 @@ a {
 }
 
 .botao_salvar {
-    min-width: 140px;
-    min-height: 46px;
-    padding: 12px 32px;
+    height: 46px;
+    padding: 0 32px;
     background-color: var(--cor_por_do_sol);
     color: var(--cor_branco);
     border: none;
-    border-radius: var(--raio_botao);
+    border-radius: 999px;
     font-size: 16px;
     font-weight: 600;
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--cor_por_do_sol) 26%, transparent);
-    transition: background-color 200ms ease, transform 140ms var(--curva_saida);
+    box-shadow: 0 6px 16px rgba(194, 65, 12, 0.26);
+    transition: background-color 200ms, transform 200ms;
 }
 
-.botao_salvar:active {
-    transform: scale(0.97);
+.botao_salvar:hover {
+    background-color: var(--cor_por_do_sol_escuro);
+    transform: translateY(-2px);
 }
 
 .link_voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     color: var(--cor_texto);
     font-size: 15px;
     font-weight: 500;
     text-decoration: none;
-    transition: color 160ms ease;
+    transition: color 200ms;
 }
 
-.link_voltar::before {
-    content: "←";
-    transition: transform 220ms var(--curva_saida);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .botao_salvar:hover {
-        background-color: var(--cor_por_do_sol_escuro);
-    }
-
-    .link_voltar:hover {
-        color: var(--cor_noite);
-    }
-
-    .link_voltar:hover::before {
-        transform: translateX(-4px);
-    }
-
-    .campo:hover::-webkit-calendar-picker-indicator {
-        opacity: 1;
-    }
-}
-
-@media (max-width: 800px) {
-    .formulario {
-        padding: 24px 20px;
-    }
+.link_voltar:hover {
+    color: var(--cor_noite);
+    text-decoration: underline;
 }
 
 /* ========== PAINEL ========== */
