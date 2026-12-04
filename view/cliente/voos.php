@@ -63,6 +63,16 @@ $fotos_destinos = array(
         "foto" => "maceio.jpg",
         "estado" => "Alagoas",
         "texto" => "Mar verde-azulado, piscinas naturais e jangadas pela orla."
+    ),
+    "Brasília" => array(
+        "foto" => "brasilia.jpg",
+        "estado" => "Distrito Federal",
+        "Texto" => "A arquitetura de Niemeyer, o Eixo Monumental e o pôr do sol à beira do Lago Paranoá."
+    ),
+    "Fortaleza" => array(
+        "foto" => "fortaleza.jpg",
+        "estado" => "Ceará",
+        "Texto" => "Jangadas na Beira-Mar, a Praia de Iracema e as dunas e lagoas do litoral cearense."
     )
 );
 
