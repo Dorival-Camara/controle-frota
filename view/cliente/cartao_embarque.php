@@ -155,7 +155,6 @@ include("../../includes/header.php");
 </div>
 
 <div class="botoes_cartao">
-    <button type="button" class="botao_imprimir" onclick="window.print()">Imprimir cartão</button>
     <a href="minhas_passagens.php" class="link_voltar">Minhas passagens</a>
 </div>
 
