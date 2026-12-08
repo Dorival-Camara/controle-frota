@@ -1,24 +1,92 @@
+# Sistema de Controle de Frota Aeroportuária
 
-Sistema de Controle de Frota Aeroportuária
+**Plataforma Web de Gerenciamento, Monitoramento e Controle Operacional de Veículos de Apoio em Solo (GSE).**
 
-Um sistema web especializado no gerenciamento, monitoramento e manutenção de veículos de apoio em solo (GSE - Ground Support Equipment) e frotas internas de aeroportos. Este projeto foi desenvolvido para otimizar a logística de pátio, garantir a segurança das operações aeroportuárias e controlar o fluxo de veículos que circulam nas áreas restritas.
+## Sobre o projeto
 
- Tecnologias Utilizadas
+O Sistema de Controle de Frota Aeroportuária é uma aplicação web desenvolvida para auxiliar no gerenciamento, monitoramento e controle operacional de veículos e equipamentos utilizados nas operações aeroportuárias.
 
-O projeto foi desenvolvido utilizando as seguintes tecnologias:
-• HTML5 – Estruturação de formulários e dashboards operacionais.
-• CSS3 – Interface moderna, limpa e design totalmente responsivo.
-• PHP – Regras de negócio do lado do servidor e validações de segurança.
-• SQL – Modelagem de dados, consultas complexas e persistência (MySQL/MariaDB).
+A plataforma foi concebida para organizar as informações da frota, acompanhar a disponibilidade dos equipamentos, controlar credenciais de acesso e oferecer uma visão operacional das atividades realizadas no pátio aeroportuário.
 
- Funcionalidades Principais
+O objetivo é contribuir para uma operação mais organizada, segura e eficiente, centralizando informações importantes em uma única plataforma.
 
-• Gestão de Equipamentos de Solo (GSE) – Controle de veículos especializados como pushbacks, tratores de bagagem, escadas móveis, caminhões de combustível e vans de tripulação.
-• Controle de Acesso e Credenciais – Monitoramento de motoristas autorizados a trafegar na área de movimentação de aeronaves (pátio e pistas) com controle de vencimento de credenciais aeroportuárias.
-• Status em Tempo Real – Indicação visual do estado de cada veículo (Disponível, Em Operação no Voo X, Em Manutenção, Abastecendo).
-• Manutenção Rígida – Histórico de revisões preventivas e corretivas com alertas baseados em horas de uso (horímetro) ou quilometragem para evitar falhas em pista.
-• Registro de Sinistros e Ocorrências – Área para reportar pequenos incidentes de pátio, danos a equipamentos ou irregularidades operacionais.
+## Funcionalidades
 
- Como Executar o Projeto
+### 1. Gestão de equipamentos GSE
+- Cadastro e gerenciamento de veículos de apoio em solo.
+- Controle de equipamentos especializados.
+- Acompanhamento da situação operacional da frota.
+- Identificação de equipamentos disponíveis e em manutenção.
 
-Para rodar este projeto localmente, você precisará de um ambiente de servidor local que suporte PHP e MySQL (como o XAMPP, WampServer ou Laragon).
+**Equipamentos contemplados:**
+- Pushbacks;
+- Tratores de bagagem;
+- Escadas móveis;
+- Caminhões de combustível;
+- Vans de tripulação.
+
+### 2. Controle de acesso e credenciais
+- Monitoramento de motoristas autorizados.
+- Controle de credenciais aeroportuárias.
+- Acompanhamento de vencimentos e validade das autorizações.
+- Organização das informações de acesso às áreas operacionais.
+
+### 3. Monitoramento operacional
+Acompanhamento visual da situação dos veículos, incluindo estados como:
+
+- Disponível;
+- Em operação;
+- Em manutenção;
+- Em abastecimento.
+
+### 4. Painel administrativo
+Interface destinada ao gerenciamento das informações e acompanhamento das operações, com apresentação visual dos dados e indicadores do sistema.
+
+### 5. Painel de embarque
+Visualização de informações operacionais relacionadas aos voos, incluindo:
+
+- Destino;
+- Portão;
+- Situação do voo conforme horário;
+- Faixas de avisos operacionais.
+
+## Tecnologias utilizadas
+
+O projeto utiliza tecnologias voltadas ao desenvolvimento web e à organização de dados.
+
+| Tecnologia | Aplicação |
+|---|---|
+| HTML5 | Estrutura das páginas e formulários |
+| CSS3 | Estilização e interfaces responsivas |
+| PHP | Processamento e regras de negócio |
+| SQL | Consultas e gerenciamento de dados |
+| MySQL | Persistência e armazenamento de informações |
+| JavaScript | Recursos de interação e comportamento da interface |
+
+## Arquitetura e organização
+
+O sistema possui estrutura web organizada para separar as interfaces, os recursos visuais e o processamento das informações.
+
+A aplicação utiliza banco de dados relacional para armazenar e consultar os dados necessários ao gerenciamento operacional.
+
+## Objetivo do desenvolvimento
+
+Desenvolver uma solução tecnológica capaz de centralizar informações da frota aeroportuária, facilitar o acompanhamento dos equipamentos e apoiar o controle das operações de apoio em solo.
+
+O projeto busca proporcionar maior organização operacional, visibilidade das informações e facilidade de gerenciamento.
+
+## Status do projeto
+
+**Projeto em desenvolvimento.**
+
+Novas melhorias e funcionalidades poderão ser incorporadas conforme a evolução dos requisitos operacionais.
+
+## Repositório
+
+Desenvolvido e mantido por **Dorival-Camara**.
+
+GitHub: https://github.com/Dorival-Camara/controle-frota
+
+---
+
+*Sistema de Controle de Frota Aeroportuária — Gestão, Monitoramento e Organização das Operações de Apoio em Solo.*
